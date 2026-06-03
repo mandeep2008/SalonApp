@@ -15,7 +15,7 @@ final class NetworkManager {
     private init() {}
     
     // Base URL
-    private let baseURL = "http://localhost:3000/"
+    private let baseURL = "https://salon-backend-fg66.onrender.com/"
     
     // Common Headers
     private var defaultHeaders: HTTPHeaders {

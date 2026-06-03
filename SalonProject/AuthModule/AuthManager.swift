@@ -48,10 +48,12 @@ extension AuthManager{
 extension AuthManager{
     func sendOtp(phone:String) async -> [String: Any]{
         do {
-            try await self.client.auth.signInWithOTP(phone: phone)
+            try await self.client.auth.signInWithOTP(phone: "+919478953771")
             return ["success":true]
+            
         }catch{
             print("ERROR WHILE SENDING OTP")
+            print(error)
             return [
                 "success":false,
                 "error":error.localizedDescription
@@ -61,12 +63,15 @@ extension AuthManager{
     
     func verifyOtp(phone:String,otp:String) async -> [String:Any]{
         do{
-            try await self.client.auth.verifyOTP(phone: phone, token: otp, type: .sms)
+            try await self.client.auth.verifyOTP(phone: "919478953771", token: "772453", type: .sms)
+   
             return ["success":true]
         }catch{
             print("ERROR WHILE VERIFYING OTP")
+            print(error)
+            print(error.localizedDescription)
             return [
-                "success":true,
+                "success":false,
                 "error":error.localizedDescription
             ]
         }

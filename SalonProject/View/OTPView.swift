@@ -9,6 +9,7 @@ import SwiftUI
 
 struct OTPView: View {
     @State private var otpCode: String = ""
+
     var body: some View {
         VStack{
             Text("Verify OTP")
@@ -18,7 +19,17 @@ struct OTPView: View {
             OTPFieldView(otpCode: $otpCode)
                 .padding(.top, 50)
                 
-            AppButton(title: "Verify", action: {})
+            AppButton(title: "Verify", action: {
+                Task{
+                    let response =  await AuthManager.shared.verifyOtp(phone: "9478953771", otp: "772453")
+                    
+                    if let success = response["success"] as? Bool, success{
+                        
+                    }else{
+                        
+                    }
+                }
+            })
                 .padding()
                 .padding(.vertical)
                

@@ -16,8 +16,21 @@ class LoginVM: ObservableObject {
     
    
     
-    func login(phoneNumber: String, completion: @escaping() -> Void) async{
-        await AuthManager.shared.sendOtp(phone: phoneNumber)
+    func login(phoneNumber: String, completion: @escaping() -> Void) {
+        Task{
+            let data = await AuthManager.shared.sendOtp(phone: phoneNumber)
+            
+            if let success = data["success"] as? Bool, success{
+                print("OTP Sent Successfully")
+
+                completion()
+            }else{
+                let error = data["error"] as? String ?? "Unknown Error"
+
+                       print(error)
+            }
+            
+        }
 //        let param = ["phone_number": phoneNumber]
         
 //        NetworkManager.shared.request(endpoint: "auth/send-otp", method: .post,parameters: param){ (result: Result<LoginResponse, AFError>) in

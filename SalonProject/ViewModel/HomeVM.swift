@@ -12,7 +12,7 @@ import Alamofire
 @MainActor
 class HomeVM: ObservableObject {
     
-    var
+    var param:Dictionary<String, any Sendable> = Dictionary()
     func consumePopularServiceAi() async{
        
 
@@ -22,14 +22,14 @@ class HomeVM: ObservableObject {
                            case .success(let response):
 
                                print("✅ Success:", response)
-                               completion()
+//                               completion()
 
 
                            case .failure(let error):
                                print("❌ Failed:", error)
 
                            }
-//        }
+        }
         
     }
 }

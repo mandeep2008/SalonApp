@@ -17,14 +17,14 @@ enum AppStates{
 
 
 class AppStateManager: ObservableObject{
-    @Published var currentAppState: AppStates = .home
+    @Published var currentAppState: AppStates = .login
     @Published var isLoggedIn: Bool = true
     @Published var hasCompletedOnboarding: Bool = false
     
     private var cancellables = Set<AnyCancellable>()
     
     init() {
-//            observeAuth()
+            observeAuth()
         }
     private func observeAuth(){
         AuthManager.shared.$session

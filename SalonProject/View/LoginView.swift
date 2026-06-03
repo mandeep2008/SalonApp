@@ -16,6 +16,7 @@ struct LoginView: View {
     @EnvironmentObject var appState: AppStateManager
     @State private var navigateToOtp: Bool = false
     
+    
     let phoneNumberKit = PhoneNumberKit()
 
     var body: some View {
@@ -54,6 +55,10 @@ struct LoginView: View {
                             do{
                                 let phoneNumber = try phoneNumberKit.parse(tfPhone)
                                 let e164 = phoneNumberKit.format(phoneNumber, toType: .e164)
+                               
+                                loginVM.login(phoneNumber: e164, completion: {
+                                    navigateToOtp = true
+                                })
                             }catch{
                                 
                             }
